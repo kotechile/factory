@@ -4,6 +4,16 @@ Single source of truth for work blocked on the founder's `@Simon approve` (hard 
 AGENTS.md rule 7 / company_goals.md rule 5). Simon does not build code and does not dispatch
 build/ship actions ahead of the gate. Read this instead of re-deriving from journals/sweeps.
 
+_Last updated: 2026-12-02 (**15:30 sweep**, Day-93). **One pending owner ask, now dated.
+`model-credit` — the key weekly cap raise landed (limit 20.00 / remaining 16.76, resets 12-07), but
+the account itself is the binding limit again: 30.00 − 23.43 = 6.57 USD, burn ≈ 2.98/24 h, zero
+lands ~Fri 12-04 evening — hours before the 17:00Z Growth Watchdog. Reply
+`@Simon top up openrouter`. Doing nothing = Friday's growth check and the weekend's publishing run
+out of credits.** `canopyproof` remains the only approved-and-unbuilt item (next build slot). The
+`vertical-sync` guard is red on an uncommitted `supply_chain` evergreen-off edit in the editorial
+registry — owner call: keep (commit it there) or revert; not vendored this run. Stamp
+`2026-12-02T15:35Z`.
+
 _Last updated: 2026-11-27 (**15:30 sweep**, Day-88). **One pending owner ask, overdue.**
 **`model-credit` — the top-up did not land: OpenRouter 2.19 → −0.13 USD, account now overdrawn.
 Two editorial slots died `HTTP 402` this morning; the 16:30Z Build Watchdog and the 17:00Z Growth
