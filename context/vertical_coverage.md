@@ -35,8 +35,8 @@ own CI traffic.
 ## Inventory (generated)
 
 <!-- BEGIN:vertical-inventory (generated) -->
-_Generated 2026-10-24 by `scripts/vertical-sync.mjs` from the
-vendored snapshot `context/editorial_verticals.json` (source `/root/editorial-factory/context/verticals.json`, file commit 37c8098a8274c58cf2d1b72b82ce494203661b69, fetched 2026-10-24T16:19:07.637Z) — 33 verticals. Do not hand-edit this block._
+_Generated 2026-12-02 by `scripts/vertical-sync.mjs` from the
+vendored snapshot `context/editorial_verticals.json` (source `/root/editorial-factory/context/verticals.json`, file commit 1aed58d3b495a0d345c4c342652d79c2209daee9, fetched 2026-12-02T16:31:57.238Z) — 33 verticals. Do not hand-edit this block._
 
 | Vertical | Label | Editorial persona | Cadence | Sources | Decision-shaped angles |
 |---|---|---|---|---|---|

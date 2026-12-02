@@ -2,10 +2,10 @@
   "_note": "Vendored snapshot of the editorial factory's vertical registry. Regenerate with: node scripts/vertical-sync.mjs --vendor",
   "sourceRepo": "git@github.com:kotechile/Editorial-Factory.git",
   "sourcePath": "/root/editorial-factory/context/verticals.json",
-  "sourceRepoHead": "37c8098a8274c58cf2d1b72b82ce494203661b69",
-  "sourceFileCommit": "37c8098a8274c58cf2d1b72b82ce494203661b69",
-  "sourceSha256": "fa1cd2a7b4b0714ebb9069f5522b6ad909319671c07bbfd1bd72d2208900fe9e",
-  "fetchedAt": "2026-10-24T16:19:07.637Z",
+  "sourceRepoHead": "f5ab840278c46c75971665dcf142cd60162916c7",
+  "sourceFileCommit": "1aed58d3b495a0d345c4c342652d79c2209daee9",
+  "sourceSha256": "12161d80af8692b8678cf8dc33f00277178a653a4d9e1334ba76415fb621eff8",
+  "fetchedAt": "2026-12-02T16:31:57.238Z",
   "verticals": [
     {
       "id": "agentic_ai",
@@ -249,7 +249,7 @@
       "cadence": "30 11 * * 4",
       "news_enabled": true,
       "evergreen_cadence": "30 18 * * 4",
-      "evergreen_enabled": true,
+      "evergreen_enabled": false,
       "sources": [
         "supply_chain_intel",
         "freightwaves",

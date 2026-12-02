@@ -206,6 +206,13 @@ per vertical.
 
 These verticals come from the editorial factory's registry (`context/vertical_coverage.md` carries the
 generated inventory and the recon verdicts for all 26; sync with `node scripts/vertical-sync.mjs`).
+`verticals:check` in `scripts/verify-build.sh` fails RED with
+`vendored snapshot is behind the live editorial registry (N live vs N vendored)` whenever the
+editorial factory commits a registry change after our last sync (seen 2026-12-02, 33 vs 33 with
+drifted content). It is sync drift, not a code defect: fix by running
+`node scripts/vertical-sync.mjs --vendor`, commit the two regenerated files
+(`context/editorial_verticals.json`, `context/vertical_coverage.md`) with the build-fix commit, and
+re-run the gate — never hand-edit the vendored files to force it green.
 They are the factory's **audience menu**: each one already has a persona, a source list, a cadence —
 and vector C seed material, because most editorial verticals carry unit-economics/TCO angles in
 `primary_angles` (16 of 26; e.g. "amr fleet payback period calculator", "expedited freight vs safety
