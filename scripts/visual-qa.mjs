@@ -342,9 +342,13 @@ async function main() {
   // Output budget for the gate call. Thinking/reasoning tokens count against `max_tokens`: DeepSeek's
   // dense full-page review peaked ~2k, so 4096 was 2× headroom. GLM (z-ai/glm-5.3-flash) burns more —
   // on 2026-11-25 a tile (`ffrproof-qa-1`) hit finishReason=length at exactly 4096 on all 3 attempts,
-  // never emitting a verdict line (scored FAIL while every deterministic step was green). 8192 keeps
-  // the same 2× headroom against the new measured peak; a larger budget only makes the gate slower.
-  const maxTokens = 8192;
+  // never emitting a verdict line (scored FAIL while every deterministic step was green). 8192 was
+  // the 11-25 fix but the SAME tile hit it again on 2026-12-06 (reasoning_tokens 8193 = the whole
+  // budget, zero visible output, 3 attempts). GLM's reasoning on a dense tile is unbounded, so the
+  // 2× headroom rule does not converge — the ceiling is now 32768 (cost is per token actually
+  // generated, an unused ceiling is free). If a tile ever hits finishReason=length at 32768, the fix
+  // is to shrink the tile/prompt, not to keep raising the budget.
+  const maxTokens = 32768;
   const jsonMode = suggestMode;
 
   if (!suggestMode) {
