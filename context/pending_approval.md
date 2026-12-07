@@ -6,6 +6,7 @@ Single source of truth for work blocked on the founder's `@Simon approve` (hard 
 AGENTS.md rule 7 / company_goals.md rule 5). Simon does not build code and does not dispatch
 build/ship actions ahead of the gate. Read this instead of re-deriving from journals/sweeps.
 
+_Last updated: 2026-12-07 15:30 sweep — queue unchanged: 0 pending, 1 approved (canopyproof, next build slot).
 _Last updated: 2026-12-04 (**15:30 sweep**, Day-96). **One standing ask: `model-credit` — OpenRouter account 8.79 USD left (topped up ~6 yesterday, burn ≈ 3.94/24 h) → zero ~Sun 12-06 evening, before Monday's editorial block; reply `@Simon top up openrouter` before Sunday afternoon. Yesterday's sweep delivered its report but wrote no journal/commit (gap 12-03, covered in today's journal) — watch for a repeat.**
 
 _Last updated: 2026-12-02 (**15:30 sweep**, Day-93). **One pending owner ask, now dated.
