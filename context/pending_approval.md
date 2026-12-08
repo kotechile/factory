@@ -1,3 +1,5 @@
+## 2026-12-08 15:30Z sweep — Queue 22 (21 resolved, 1 approved `canopyproof`, next build slot). Open asks live: YouTube OAuth reconnect (`@Simon reconnect youtube`; top-up landed last evening, credit ask CLOSED); Growth Watchdog keep-or-hibernate deadline Fri 12-11.
+
 ## 2026-12-06 15:30Z sweep — Queue 22 (21 resolved, 1 approved `canopyproof` idle Day-98, next build slot). No new asks. Open asks live: OpenRouter top-up by Monday midday ("@Simon top up openrouter"; zero lands ~Mon late evening, cap resets 12-07T00:00Z); Growth Watchdog keep-or-hibernate deadline Fri 12-11.
 
 # Pending Approval — @Simon approve queue
