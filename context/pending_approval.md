@@ -1,3 +1,5 @@
+## 2026-12-11 15:30Z sweep — Queue 22 (21 resolved, 1 approved `canopyproof`, next build slot). Open asks live: OpenRouter top-up by THIS AFTERNOON (`@Simon top up openrouter`; $0.70 left, zero lands ~tonight 20:30Z — the weekend's publishing slots go dark); Growth Watchdog keep-or-hibernate decision due TODAY (verdicts 17:00Z); YouTube OAuth reconnect (`@Simon reconnect youtube`).
+
 ## 2026-12-10 15:30Z sweep — Queue 22 (21 resolved, 1 approved `canopyproof`, next build slot). Open asks live: OpenRouter top-up by TONIGHT evening (`@Simon top up openrouter`; 2.47 USD left, zero lands ~03:00–04:00Z tonight, before Fri's slots, Growth Watchdog and keep/hibernate deadline); YouTube OAuth reconnect (`@Simon reconnect youtube`); keep-or-hibernate decision due Fri 12-11.
 
 ## 2026-12-09 15:30Z sweep — Queue 22 (21 resolved, 1 approved `canopyproof`, next build slot). Open asks live: OpenRouter top-up by Fri 12-11 midday (`@Simon top up openrouter`; 5.61 USD left, zero lands ~Fri late morning, hours before the 17:00Z Growth Watchdog + keep/hibernate deadline); YouTube OAuth reconnect (`@Simon reconnect youtube`).
