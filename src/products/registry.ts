@@ -149,6 +149,19 @@ export const products: Product[] = [
     usesLlmPrimitive: true,
     visibility: "public",
   },
+  {
+    slug: "lanebid",
+    name: "LaneBid",
+    tagline: "New-Account True Cost-per-Stop Pricer for Small Last-Mile Fleets",
+    status: "beta",
+    description:
+      "Prices a new shipper account on the two cost bases that disagree: the incremental cost of adding the account's stops to the fleet as it runs today (spare capacity first, a full van day for every shift's worth of overflow) and the fleet-resized cost of the vans the account itself needs — the basis the locus.sh 2026 model shows the fixed-fleet figure understates by 7.8x on average. Returns both per-stop figures, the mislead factor between them, the margin-adjusted required rate, an accept/decline verdict, the per-band breakdown (core/suburban/rural at the fixed speed table), and a portfolio aggregation guard that flags quotes which look acceptable on incremental math but sit below the combined fleet-resized basis. Deterministic end to end — no model, no invented rate.",
+    route: "/lanebid",
+    webmcpTools: ["price_new_account", "aggregate_portfolio_quotes"],
+    launchedAt: "2026-12-14",
+    category: "Logistics",
+    visibility: "public",
+  },
 ];
 
 /**

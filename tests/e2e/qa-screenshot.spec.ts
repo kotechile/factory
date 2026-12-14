@@ -163,6 +163,26 @@ test("capture FFRProof QA tiles", async ({ page }) => {
   expect(isMonospace).toBe(true);
 });
 
+// LaneBid is captured in its richest state: the worked sample priced, with the DECLINE verdict,
+// both cost bases ($2.85 incremental vs $33.76 resized), the mislead factor and the per-band
+// breakdown on the page.
+test("capture LaneBid QA tiles", async ({ page }) => {
+  await page.goto("/lanebid");
+  await page.getByRole("button", { name: "Price the account" }).click();
+  await expect(page.getByText("DECLINE").first()).toBeVisible();
+  await captureTiles(page, "lanebid");
+
+  // The audited money figure is monospace — asserted in code because a vision model cannot tell.
+  const money = page.getByText("$33.76").first();
+  const isMonospace = await money.evaluate((node) => {
+    for (let el = node as HTMLElement | null; el; el = el.parentElement) {
+      if (getComputedStyle(el).fontFamily.toLowerCase().includes("mono")) return true;
+    }
+    return false;
+  });
+  expect(isMonospace).toBe(true);
+});
+
 // The "currency inputs have adequate horizontal padding" check that used to live here is deleted, not
 // moved: the only surface it could observe was QuarterLine's currency field, which is out of service
 // with the product. Padding is enforced by the design-token step (`npm run check:tokens`) and the

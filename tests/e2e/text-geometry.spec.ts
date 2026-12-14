@@ -71,6 +71,13 @@ const PRODUCTS: {
       await page.getByText("BLOCKED").first().waitFor();
     },
   },
+  {
+    path: "/lanebid",
+    setup: async (page) => {
+      await page.getByRole("button", { name: "Price the account" }).click();
+      await page.getByText("DECLINE").first().waitFor();
+    },
+  },
 ];
 
 for (const { path, setup } of PRODUCTS) {

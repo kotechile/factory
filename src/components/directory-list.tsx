@@ -202,7 +202,7 @@ export default function DirectoryList() {
                   <span
                     className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] ${
                       isSelected
-                        ? "bg-white/20 text-card"
+                        ? "bg-black/25 text-card"
                         : "bg-background text-muted"
                     }`}
                   >

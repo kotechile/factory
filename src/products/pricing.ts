@@ -123,6 +123,14 @@ export const PRODUCT_PRICING: Record<string, ProductPricing> = {
     // 3× and sit in the $0.50–$3.00 band — pricing.test.ts enforces both.
     agentRates: { audit_federal_financial_report: 1.5 },
   },
+  lanebid: {
+    freeTier: "Price one new account on both cost bases and read the verdict — free, in your browser",
+    exportUsd: null,
+    exportLabel: "Quote verdict summary",
+    // Deterministic class: the engine is pure arithmetic on declared fleet/account fields, so the
+    // rate sits in the $0.05–$0.50 band (pricing.test.ts enforces it against the registry's class).
+    agentRates: { price_new_account: 0.1, aggregate_portfolio_quotes: 0.1 },
+  },
   quarterline: {
     // Retired: kept so the legacy agent tools still price, and so tool lookups never dangle.
     freeTier: "Retired product — kept on the trail only",

@@ -78,6 +78,13 @@ import {
   readCompositeInput as readFfrCompositeInput,
   toAuditInput as toFfrAuditInput,
 } from "@/lib/calc/ffrproof";
+import {
+  LaneBidInputError,
+  lanebidAggregatePortfolio,
+  priceLaneBidAccount,
+  type LaneBidAccount,
+  type LaneBidFleet,
+} from "@/lib/calc/lanebid";
 import { fetchPayoutBundleWithKey } from "@/lib/stripe/ledgerlink";
 import { siteOrigin } from "@/lib/site-origin";
 import { billSuccessfulCall, billingCapGuard } from "@/lib/billing/ledger";
@@ -152,6 +159,15 @@ const CLAIMPROOF_PRICE_USD = agentRatesForProduct("claimproof");
 
 /** FFRProof rates, from the pricing catalog. */
 const FFRPROOF_PRICE_USD = agentRatesForProduct("ffrproof");
+
+/** LaneBid rates, from the pricing catalog (deterministic class, $0.05–$0.50 band). */
+const LANE_BID_PRICE_USD = agentRatesForProduct("lanebid");
+
+interface LaneBidAgentInput {
+  fleet?: LaneBidFleet;
+  account?: LaneBidAccount;
+  accounts?: LaneBidAccount[];
+}
 
 /**
  * The network boundary for the extraction layer, supplied by the route (the engine folder holds no
@@ -1159,6 +1175,91 @@ export async function POST(req: NextRequest) {
         tool: toolName,
         costUsd: costPerQueryUsd,
         product: "ffrproof",
+      });
+
+      return NextResponse.json({
+        success: true,
+        data,
+        metering: {
+          meteredUsageReported: metering.meteredUsageReported,
+          meterEventId: metering.meterEventId,
+          usageRecorded: metering.usageRecorded,
+          meteredCents: metering.meteredValueCents,
+          costPerQueryUsd,
+        },
+        computedAt: new Date().toISOString(),
+      });
+    }
+
+    // --- LaneBid: price_new_account / aggregate_portfolio_quotes (deterministic-only — the tools
+    // take structured fleet/account fields, so there is no extraction layer and no model key). An
+    // invalid field is an explicit 400 carrying the rule id and the field path (rule 5).
+    if (toolName in LANE_BID_PRICE_USD) {
+      const body = (await req.json()) as LaneBidAgentInput;
+      if (!body || typeof body !== "object" || !body.fleet) {
+        return NextResponse.json(
+          {
+            error: "`fleet` is required: { vans, shiftMinutesPerVan, currentUtilizationPct, loadedDriverCostPerDay, vehicleAllInPerDay, variableCostPerMile }. Nothing was priced.",
+            ruleId: "lb-field-invalid",
+            fieldPath: "fleet",
+          },
+          { status: 400 },
+        );
+      }
+      if (toolName === "aggregate_portfolio_quotes" && !Array.isArray(body.accounts)) {
+        return NextResponse.json(
+          {
+            error: "`aggregate_portfolio_quotes` needs `accounts` (a non-empty array of accounts). Nothing was priced.",
+            ruleId: "lb-field-invalid",
+            fieldPath: "accounts",
+          },
+          { status: 400 },
+        );
+      }
+      if (toolName === "price_new_account" && !body.account) {
+        return NextResponse.json(
+          {
+            error: "`account` is required: { name, quotedRatePerStop, targetMarginPct, stopsPerDay, avgDistanceMiles, serviceMinutesPerStop }. Nothing was priced.",
+            ruleId: "lb-field-invalid",
+            fieldPath: "account",
+          },
+          { status: 400 },
+        );
+      }
+
+      // Cap gate runs BEFORE the tool (V1.2).
+      const capped = await billingCapGuard(req);
+      if (capped) return capped;
+
+      const costPerQueryUsd = LANE_BID_PRICE_USD[toolName] ?? 0.1;
+      let data: unknown;
+      try {
+        data =
+          toolName === "aggregate_portfolio_quotes"
+            ? lanebidAggregatePortfolio(body.accounts as LaneBidAccount[], body.fleet as LaneBidFleet)
+            : priceLaneBidAccount({
+                fleet: body.fleet as LaneBidFleet,
+                account: body.account as LaneBidAccount,
+              });
+      } catch (toolError) {
+        if (toolError instanceof LaneBidInputError) {
+          return NextResponse.json(
+            { error: toolError.message, ruleId: toolError.ruleId, fieldPath: toolError.fieldPath },
+            { status: 400 },
+          );
+        }
+        return NextResponse.json(
+          { error: toolError instanceof Error ? toolError.message : "LaneBid request failed" },
+          { status: 400 },
+        );
+      }
+
+      await track("agent_query", { tool: toolName }, "lanebid", traffic);
+
+      const metering = await billSuccessfulCall(req, {
+        tool: toolName,
+        costUsd: costPerQueryUsd,
+        product: "lanebid",
       });
 
       return NextResponse.json({

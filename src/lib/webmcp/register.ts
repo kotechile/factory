@@ -963,6 +963,117 @@ export const auditFederalFinancialReportTool: WebMCPToolDefinition<
 };
 
 /**
+ * LaneBid (last-mile cost-per-stop pricing) tools. Deterministic-only: the engine takes structured
+ * fleet/account fields, so there is no extraction layer. Server-backed and metered like the others:
+ * the browser tool posts to /api/agent/calculate, which runs the deterministic engine in-process,
+ * records the agent_query event and reports metered usage. An invalid field is an explicit 400
+ * carrying the rule id — there is no client-side fallback.
+ */
+async function runLaneBidAgentCall<TResult>(toolName: string, params: unknown): Promise<TResult> {
+  const response = await fetch("/api/agent/calculate", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-webmcp-tool": toolName,
+    },
+    body: JSON.stringify(params),
+  });
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Agent call failed (${response.status}): ${text}`);
+  }
+  const json = (await response.json()) as {
+    success?: boolean;
+    data?: TResult;
+    error?: string;
+  };
+  if (!json?.success || !json?.data) {
+    throw new Error(json?.error || "Agent call failed: invalid response");
+  }
+  return json.data;
+}
+
+export interface PriceNewAccountParams {
+  /**
+   * The fleet: { vans, shiftMinutesPerVan, currentUtilizationPct (0–100), loadedDriverCostPerDay,
+   * vehicleAllInPerDay, variableCostPerMile } — costs in USD per day / per mile.
+   */
+  fleet: {
+    vans: number;
+    shiftMinutesPerVan: number;
+    currentUtilizationPct: number;
+    loadedDriverCostPerDay: number;
+    vehicleAllInPerDay: number;
+    variableCostPerMile: number;
+  };
+  /**
+   * The account: { name, quotedRatePerStop, targetMarginPct, stopsPerDay, avgDistanceMiles,
+   * serviceMinutesPerStop } — the three band records keyed core/suburban/rural.
+   */
+  account: {
+    name: string;
+    quotedRatePerStop: number;
+    targetMarginPct: number;
+    stopsPerDay: { core: number; suburban: number; rural: number };
+    avgDistanceMiles: { core: number; suburban: number; rural: number };
+    serviceMinutesPerStop: { core: number; suburban: number; rural: number };
+  };
+}
+
+export const priceNewAccountTool: WebMCPToolDefinition<PriceNewAccountParams, unknown> = {
+  name: "price_new_account",
+  description:
+    "Prices a new shipper account for a small last-mile fleet on both cost bases: the incremental cost of adding the account's stops to the fleet as it runs today (spare capacity first at the per-mile cost only, a full van day for every shift's worth of overflow minutes) and the fleet-resized cost of the vans the account itself needs. Returns both per-stop figures, the mislead factor between them, the margin-adjusted required rate, an accept/decline verdict decided on the resized basis, and the per-band breakdown (core/suburban/rural at the fixed speed table). Deterministic — no model.",
+  parameters: {
+    type: "object",
+    properties: {
+      fleet: {
+        type: "object",
+        description:
+          "The fleet: { vans, shiftMinutesPerVan, currentUtilizationPct (0–100), loadedDriverCostPerDay, vehicleAllInPerDay, variableCostPerMile } — money in USD per van per day, mileage in USD per mile.",
+      },
+      account: {
+        type: "object",
+        description:
+          "The account: { name, quotedRatePerStop, targetMarginPct, stopsPerDay, avgDistanceMiles, serviceMinutesPerStop } — the three band records keyed core/suburban/rural; distances in miles, times in minutes per stop.",
+      },
+    },
+    required: ["fleet", "account"],
+  },
+  handler: (params) => runLaneBidAgentCall<unknown>("price_new_account", params),
+};
+
+export interface AggregatePortfolioQuotesParams {
+  /** The same `fleet` object as price_new_account. */
+  fleet: PriceNewAccountParams["fleet"];
+  /** Two or more accounts, each shaped like price_new_account's `account`. */
+  accounts: PriceNewAccountParams["account"][];
+}
+
+export const aggregatePortfolioQuotesTool: WebMCPToolDefinition<AggregatePortfolioQuotesParams, unknown> = {
+  name: "aggregate_portfolio_quotes",
+  description:
+    "The portfolio aggregation guard for LaneBid: computes the combined fleet-resized per-stop over all accounts' combined stops, minutes and miles — never the average of the per-account incremental figures (van days are consumed in whole shifts, so the average of the parts is invalid) — and flags any account whose quoted rate sits at or above its own incremental per-stop but below the combined resized basis: a quote that looks acceptable on fixed-fleet marginal math but loses money once the fleet is resized. Deterministic — no model.",
+  parameters: {
+    type: "object",
+    properties: {
+      fleet: {
+        type: "object",
+        description: "The fleet (same shape as price_new_account).",
+      },
+      accounts: {
+        type: "array",
+        description:
+          "The accounts to guard, each shaped like price_new_account's `account` (name, quotedRatePerStop, targetMarginPct, and the three band records).",
+        items: { type: "object" },
+      },
+    },
+    required: ["fleet", "accounts"],
+  },
+  handler: (params) => runLaneBidAgentCall<unknown>("aggregate_portfolio_quotes", params),
+};
+
+/**
  * Canonical surface of the factory's WebMCP tools — name, description and JSON Schema.
  *
  * Single source of truth: the agent allowlist (./agentTools.ts) and the published
@@ -989,6 +1100,8 @@ export const WEBMCP_TOOL_SUMMARIES: WebMCPToolSummary[] = [
   auditDemandBillingTool,
   auditWarrantyRemittanceTool,
   auditFederalFinancialReportTool,
+  priceNewAccountTool,
+  aggregatePortfolioQuotesTool,
 ].map(({ name, description, parameters }) => ({ name, description, parameters }));
 
 /**
@@ -1010,6 +1123,8 @@ export function registerDefaultWebMCPTools(): void {
   registerWebMCPTool(auditDemandBillingTool);
   registerWebMCPTool(auditWarrantyRemittanceTool);
   registerWebMCPTool(auditFederalFinancialReportTool);
+  registerWebMCPTool(priceNewAccountTool);
+  registerWebMCPTool(aggregatePortfolioQuotesTool);
 }
 
 

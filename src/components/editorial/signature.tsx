@@ -47,6 +47,7 @@ export const PRODUCT_ACCENTS = {
   ratchetproof: { accent: "#65A30D", ink: "#3F6212" },
   claimproof: { accent: "#E11D48", ink: "#9F1239" },
   ffrproof: { accent: "#D97706", ink: "#92400E" },
+  lanebid: { accent: "#0891B2", ink: "#155E75" },
 } as const;
 
 export type AccentSlug = keyof typeof PRODUCT_ACCENTS;
