@@ -1,3 +1,14 @@
+## 2026-12-14 16:42Z owner decision — `lanebid` APPROVED, build dispatched
+
+Verbatim: `@Simon approve lanebid` — the reply sentence the 2026-12-14 15:30 sweep and the journal
+carried for this row, so the gate is answered. It was the only item at the approve gate (canopyproof
+was already approved and waiting for a slot), so the reading is unambiguous. LaneBid v1 (new-account
+true cost-per-stop pricer, deterministic class, $0.10/call) takes the current build slot and runs as a
+one-shot cron job in this repo per the PRD `context/recon_proposals/2026-12-14_lanebid.md`; it ships
+to main only on a green `scripts/verify-build.sh`, registers **beta** (the public launch call stays
+with the owner), and closes its own queue row on green. CanopyProof (approved 2026-10-18) queues
+behind it. Machine copy: `context/approval_queue.json` row `lanebid` state `approved`.
+
 ## 2026-12-12 15:30Z sweep — Queue 22 (21 resolved, 1 approved `canopyproof`, next build slot). Open asks live: Growth Watchdog keep-or-hibernate decision STILL pending (asked 12-04, deadline passed 12-11 — verdict: all 8 products miss growth gates, zero real visitors, keep recommended); OpenRouter top-up watch ($8.62 left, burn ~2.1/24h → zero ~Mon 12-14 evening; reply `@Simon top up openrouter` Monday if no refill). YouTube auth check passed today — no ask.
 
 ## 2026-12-11 15:30Z sweep — Queue 22 (21 resolved, 1 approved `canopyproof`, next build slot). Open asks live: OpenRouter top-up by THIS AFTERNOON (`@Simon top up openrouter`; $0.70 left, zero lands ~tonight 20:30Z — the weekend's publishing slots go dark); Growth Watchdog keep-or-hibernate decision due TODAY (verdicts 17:00Z); YouTube OAuth reconnect (`@Simon reconnect youtube`).

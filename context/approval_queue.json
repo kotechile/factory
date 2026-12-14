@@ -18,6 +18,18 @@
    "resolution": "FIXED AND VERIFIED 2026-11-19 15:31Z: the deploy now carries DEEPSEEK_API_KEY (container af8yqbwrrnyyfgs9wcg0intj-20261119T014002, image d4e6c59). POST /api/spendproof/extract {} -> 400 sp-document-missing; POST /api/ratchetproof/audit {} -> 400 rp-intervals-empty (the documented post-fix shape). No code change was needed."
   },
   {
+   "id": "lanebid",
+   "app": "LaneBid",
+   "kind": "build",
+   "state": "approved",
+   "headline": "New-account true cost-per-stop pricer for small last-mile fleets",
+   "detail": "Approved 2026-12-14 16:42Z by the owner's reply, verbatim: '@Simon approve lanebid' — matches the ask sentence the 2026-12-14 15:30 sweep and the daily journal carried (reply '@Simon approve lanebid'). PRD: context/recon_proposals/2026-12-14_lanebid.md (deterministic calc core src/lib/calc/lanebid/, route src/app/lanebid/, registry entry as beta, telemetry track(..., 'lanebid'), gate scripts/verify-build.sh). One build slot at a time: this build takes the current slot; canopyproof (approved 2026-10-18) queues behind it.",
+   "impact": "Build dispatched as a one-shot cron job in this repo; ships to main on a green gate, verified live on apps.aichieve.net. Public launch call stays with the owner (beta).",
+   "reply": "@Simon approve lanebid",
+   "opened": "2026-12-14",
+   "updated": "2026-12-14T16:42Z"
+  },
+  {
    "id": "canopyproof",
    "app": "CanopyProof",
    "kind": "build",
