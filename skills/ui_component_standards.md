@@ -125,6 +125,18 @@ Every factory product must ship with an authentic, high-craft editorial engineer
 
 ## 8. Failure handling
 - Toby flags contrast violations and non-reusable components in `self_improvement_eval.md`.
+- **A product page with an IDE textarea must prerender it server-side.** `useSearchParams` inside a
+  Suspense-wrapped client calculator renders the fallback (no `<textarea>`) during prerender, so the
+  `text-geometry` IDE guard fails with "no textarea found" — the guard runs before any product
+  setup. Read share links (`?inputs=…`) from `window.location.search` in a mount effect instead
+  (deferred one tick — the hook lint rejects synchronous `setState` in an effect body), so SSR
+  carries the worked sample. (LaneBid, 2026-12-14.)
+- **The IdeTextarea gutter paints `rows + 4` window numbers inside a `rows`-tall box.** If the
+  declared content exceeds `rows`, the window overflows (visually clipped, but its text runs still
+  collide with whatever sits below the editor — the collision guard reads unclipped
+  `getClientRects`). Size the field from the content: `rows={Math.max(rows, value.split("\n").length)}`.
+- **A selected category count badge on the directory must clear 4.5:1.** White-on-`bg-white/20`
+  over the primary reads 4.19:1 and fails axe; use `bg-black/25` (LaneBid build, 2026-12-14).
 
 ## 9. Automated enforcement (the quality gate)
 Standards are enforced by `scripts/verify-build.sh`, which must pass before any push:
