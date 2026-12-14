@@ -21,13 +21,13 @@
    "id": "lanebid",
    "app": "LaneBid",
    "kind": "build",
-   "state": "approved",
+   "state": "resolved",
    "headline": "New-account true cost-per-stop pricer for small last-mile fleets",
-   "detail": "Approved 2026-12-14 16:42Z by the owner's reply, verbatim: '@Simon approve lanebid' — matches the ask sentence the 2026-12-14 15:30 sweep and the daily journal carried (reply '@Simon approve lanebid'). PRD: context/recon_proposals/2026-12-14_lanebid.md (deterministic calc core src/lib/calc/lanebid/, route src/app/lanebid/, registry entry as beta, telemetry track(..., 'lanebid'), gate scripts/verify-build.sh). One build slot at a time: this build takes the current slot; canopyproof (approved 2026-10-18) queues behind it.",
-   "impact": "Build dispatched as a one-shot cron job in this repo; ships to main on a green gate, verified live on apps.aichieve.net. Public launch call stays with the owner (beta).",
-   "reply": "@Simon approve lanebid",
+   "detail": "Done 2026-12-14: LaneBid v1 shipped to main - deterministic engine src/lib/calc/lanebid/ (incremental vs fleet-resized cost-per-stop, mislead factor, accept/decline at target margin, portfolio aggregation guard), route /lanebid, registry entry beta, WebMCP price_new_account + aggregate_portfolio_quotes at $0.10 - commit cd940e0. Gate green: verify-build 'Verification passed.' (vitest 543/543, Playwright 134 passed, visual-QA 8/8 products). Live: https://apps.aichieve.net/lanebid 200 with the worked sample ($2.85 incremental vs $33.76 resized); /showcase lists LaneBid (beta); sitemap + .well-known/mcp.json carry it; deploy image tag cd940e0.",
+   "impact": "Closed - the owner can price a new last-mile account on the fleet-resized basis at https://apps.aichieve.net/lanebid (beta; public launch call stays with the owner).",
+   "reply": "",
    "opened": "2026-12-14",
-   "updated": "2026-12-14T16:42Z"
+   "updated": "2026-12-14T17:16:40Z"
   },
   {
    "id": "canopyproof",
@@ -296,5 +296,5 @@
    "updated": "2026-11-20T15:35Z"
   }
  ],
- "updated": "2026-11-20T15:35Z"
+ "updated": "2026-12-14T17:16:40Z"
 }

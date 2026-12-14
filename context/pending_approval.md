@@ -1,13 +1,17 @@
-## 2026-12-14 16:42Z owner decision — `lanebid` APPROVED, build dispatched
+## 2026-12-14 17:19Z — `lanebid` RESOLVED (shipped, live)
 
-Verbatim: `@Simon approve lanebid` — the reply sentence the 2026-12-14 15:30 sweep and the journal
-carried for this row, so the gate is answered. It was the only item at the approve gate (canopyproof
-was already approved and waiting for a slot), so the reading is unambiguous. LaneBid v1 (new-account
-true cost-per-stop pricer, deterministic class, $0.10/call) takes the current build slot and runs as a
-one-shot cron job in this repo per the PRD `context/recon_proposals/2026-12-14_lanebid.md`; it ships
-to main only on a green `scripts/verify-build.sh`, registers **beta** (the public launch call stays
-with the owner), and closes its own queue row on green. CanopyProof (approved 2026-10-18) queues
-behind it. Machine copy: `context/approval_queue.json` row `lanebid` state `approved`.
+Verbatim decision: `@Simon approve lanebid` (2026-12-14 16:42Z) — the reply sentence the 2026-12-14
+15:30 sweep and the journal carried, and the only item then at the approve gate. LaneBid v1 shipped:
+commit **cd940e0** on main (deterministic engine `src/lib/calc/lanebid/` — incremental vs
+fleet-resized cost-per-stop, mislead factor, accept/decline at target margin, portfolio aggregation
+guard; route `/lanebid`; registry entry **beta** — the public launch call stays with the owner;
+WebMCP `price_new_account` + `aggregate_portfolio_quotes` at $0.10). Gate green end to end:
+`scripts/verify-build.sh` → "Verification passed." (tsc clean, lint 0 errors, vitest 543/543,
+Playwright 134 passed, DeepSeek visual-QA 8/8 products, lanebid 5/5 tiles). Live on
+apps.aichieve.net (deploy image tag `cd940e0…`): `/lanebid` 200 with the worked sample ($2.85
+incremental vs $33.76 fleet-resized, DECLINE), `/showcase` lists LaneBid (beta), sitemap and
+`.well-known/mcp.json` carry it. Machine copy: `context/approval_queue.json` row `lanebid` state
+`resolved`. Next build slot: **canopyproof** (approved 2026-10-18).
 
 ## 2026-12-12 15:30Z sweep — Queue 22 (21 resolved, 1 approved `canopyproof`, next build slot). Open asks live: Growth Watchdog keep-or-hibernate decision STILL pending (asked 12-04, deadline passed 12-11 — verdict: all 8 products miss growth gates, zero real visitors, keep recommended); OpenRouter top-up watch ($8.62 left, burn ~2.1/24h → zero ~Mon 12-14 evening; reply `@Simon top up openrouter` Monday if no refill). YouTube auth check passed today — no ask.
 
