@@ -1,3 +1,11 @@
+## Sweep header — 2026-12-15 15:30Z (Day-107)
+
+Queue 23 rows, **0 pending**. LaneBid resolved and shipped 12-14 evening (below). Canopyproof remains
+the approved next build slot. Standing unanswered asks carried in the daily post: publishing switch
+intent (3rd ask) and Growth Watchdog keep-or-hibernate.
+
+---
+
 ## 2026-12-14 17:19Z — `lanebid` RESOLVED (shipped, live)
 
 Verbatim decision: `@Simon approve lanebid` (2026-12-14 16:42Z) — the reply sentence the 2026-12-14
