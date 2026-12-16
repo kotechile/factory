@@ -1,5 +1,8 @@
 # Factory Status Map
 
+_Last updated: 2026-12-16 15:30 sweep (Day-108) — publishing still OFF (articles 522 flat, 4th zero-publish day); credits 7.77→7.65 USD, burn ~0.12/24h idle; app image == HEAD (849d3f9); all surfaces 200; manifest v2.4.0/15 unchanged; outside visitors 0; no new asks.
+
+
 _Last updated: 2026-12-15 15:30 sweep (Day-107) — LaneBid shipped live 12-14 evening (cd940e0, beta, verified: quote path firing); publishing still OFF (articles 522 flat, 3rd zero-publish day); credits 8.37→7.77 USD, burn 0.60/24h; manifest v2.4.0/15 tools (LaneBid added, registry-derived); app image == HEAD; all surfaces 200; outside visitors 0.
 
 
