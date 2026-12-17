@@ -1,3 +1,11 @@
+## Sweep header — 2026-12-17 15:30Z (Day-109)
+
+Queue 23 rows, **0 pending**, 1 approved (`canopyproof`, next build slot). Standing unanswered asks
+carried in the daily post: publishing switch intent (5th ask) and Growth Watchdog keep-or-hibernate
+(since 12-04). No new queue rows this run.
+
+---
+
 ## Sweep header — 2026-12-16 15:30Z (Day-108)
 
 Queue 23 rows, **0 pending**, 1 approved (`canopyproof`, next build slot). Standing unanswered asks

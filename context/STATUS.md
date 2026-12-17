@@ -1,5 +1,7 @@
 # Factory Status Map
 
+_Last updated: 2026-12-17 15:30 sweep (Day-109) — publishing still OFF (articles 522 flat, 5th zero-publish day); credits 7.65→7.50 USD, burn ~0.15/24h idle; stuck drafts grew 2→4 in Verify Gate; app image == HEAD (83669e8); all surfaces 200; manifest v2.4.0/15 unchanged; outside visitors 0; Growth Watchdog Fri 12-18 17:00Z; carries publishing on/off (5th ask) + keep-or-hibernate.
+
 _Last updated: 2026-12-16 15:30 sweep (Day-108) — publishing still OFF (articles 522 flat, 4th zero-publish day); credits 7.77→7.65 USD, burn ~0.12/24h idle; app image == HEAD (849d3f9); all surfaces 200; manifest v2.4.0/15 unchanged; outside visitors 0; no new asks.
 
 
