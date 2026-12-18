@@ -1,5 +1,7 @@
 # Factory Status Map
 
+_Last updated: 2026-12-18 15:30 sweep (Day-110) — publishing still OFF (articles 522 flat, 6th zero-publish day; on/off ask 6th time); credits 7.50→7.41 USD (0.09/24h idle); Build Watchdog 12-17 16:34Z died provider 429 (transient, rerun 16:30Z today); app image == HEAD (76b0b99); all surfaces 200; manifest 2b76e791 v2.4.0/15 unchanged; outside visitors 0; Growth Watchdog TODAY 17:00Z; queue 0 pending, 1 approved canopyproof.
+
 _Last updated: 2026-12-17 15:30 sweep (Day-109) — publishing still OFF (articles 522 flat, 5th zero-publish day); credits 7.65→7.50 USD, burn ~0.15/24h idle; stuck drafts grew 2→4 in Verify Gate; app image == HEAD (83669e8); all surfaces 200; manifest v2.4.0/15 unchanged; outside visitors 0; Growth Watchdog Fri 12-18 17:00Z; carries publishing on/off (5th ask) + keep-or-hibernate.
 
 _Last updated: 2026-12-16 15:30 sweep (Day-108) — publishing still OFF (articles 522 flat, 4th zero-publish day); credits 7.77→7.65 USD, burn ~0.12/24h idle; app image == HEAD (849d3f9); all surfaces 200; manifest v2.4.0/15 unchanged; outside visitors 0; no new asks.
