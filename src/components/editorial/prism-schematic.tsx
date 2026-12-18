@@ -159,8 +159,15 @@ export function PrismSchematic({
           <text x="436" y={top + nodes.length * rowHeight + 22} className="fill-[#0F172A]" fontSize="10.5" fontFamily="ui-monospace, monospace" fontWeight="700">
             {netLabel}
           </text>
+          {/* Newlines in netValue render as stacked lines so long verdicts stay inside the 620-wide viewBox instead of clipping at the right edge. */}
           <text x="436" y={top + nodes.length * rowHeight + 36} className="fill-[#047857]" fontSize="10.5" fontFamily="ui-monospace, monospace" fontWeight="700">
-            {netValue ?? (netIsExact ? `${unit}${net.toFixed(2)}` : "—")}
+            {netValue?.includes("\n")
+              ? netValue.split("\n").map((line, i) => (
+                  <tspan key={i} x="436" dy={i === 0 ? 0 : 13}>
+                    {line}
+                  </tspan>
+                ))
+              : (netValue ?? (netIsExact ? `${unit}${net.toFixed(2)}` : "—"))}
           </text>
         </g>
       </svg>

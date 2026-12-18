@@ -112,7 +112,7 @@ export default function Page() {
                   { label: "Verdict", value: "DECLINE", color: "#B91C1C" },
                 ]}
                 netLabel="Quoted $3.50"
-                netValue="accepts on incremental, declines on resized"
+                netValue={"accepts on incremental\ndeclines on resized"}
                 footnote="The schematic's figures are the worked sample; the calculator computes yours from the fleet and account fields you declare. Nothing is signed or filed on your behalf."
               />
             }

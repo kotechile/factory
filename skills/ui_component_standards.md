@@ -463,6 +463,14 @@ Standards are enforced by `scripts/verify-build.sh`, which must pass before any 
   (the 2026-10-19 rule), and a product whose textarea hides behind a tab fails the one guard that
   measures the editor.
 
+- **2026-12-18 — LaneBid `visual-qa` FAIL: long verdict text in `PrismSchematic`'s `netValue` ran
+  past the SVG's right edge and was clipped mid-word ("decli…") — SVG `<text>` does not wrap, so a
+  monospace string longer than the (620 − x) viewBox budget just overflows silently (build).**
+  Rule: any string rendered inside the schematic SVG must fit the character budget at its x offset
+  (~29 monospace chars at x=436, fontSize 10.5). For longer verdicts, pass a `\n`-delimited
+  `netValue` — `prism-schematic.tsx` now renders each line as a stacked `<tspan>` — instead of one
+  long line, and never trust CSS wrapping to save text inside an `<svg>`.
+
 ### Design tokens
 Single source of truth: `@theme` in `src/app/globals.css`. Agents use token classes (`bg-primary`, `text-muted`, `border-border`), never raw palette colors.
 
